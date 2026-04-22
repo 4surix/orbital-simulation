@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta property="og:title" content="Orbit Simulator">
+    <meta property="og:description" content="Create orbits with a maximum of 3-body problem.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://simulation.asurix.fr">
+    <meta property="og:image:type" content="image/png">
+    <meta name="twitter:site" content="https://simulation.asurix.fr">
+    <meta name="twitter:title" content="Orbit simulator">
+    <meta name="twitter:description" content="Create orbits with a maximum of 3-body problem.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image:src" content="https://simulation.asurix.fr/images/image.png">
+    <meta name="theme-color" content="#2A2A40">
+
+    <title>Orbit Simulator Web</title>
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: #1e1e2f; 
+            color: #fff; 
+            padding: 20px; 
+        }
+
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto;
+            margin-bottom: 20px;
+            background: #2a2a40; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5); 
+        }
+
+        .grid {
+            display: grid; 
+            grid-template-columns: 1fr 1fr; gap: 15px;
+        }
+        .grid h3 {
+            grid-column: span 2;
+        }
+        .grid h5 {
+            grid-column: span 2;
+        }
+
+        label { 
+            font-size: 0.9em; 
+            color: #aaa; 
+        }
+        input { 
+            width: 90%; 
+            padding: 10px; 
+            margin-top: 5px;
+            background: #3b3b54; 
+            border: 1px solid #555; 
+            color: white; 
+            border-radius: 6px; 
+        }
+
+        button {
+            grid-column: span 2; 
+            padding: 15px; 
+            background: #007bff; 
+            color: white; border: none; 
+            border-radius: 6px; 
+            font-size: 1.1em; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            margin-top: 15px;
+        }
+        button:hover { 
+            background: #0056b3; 
+        }
+        button:disabled { 
+            background: #555; 
+            cursor: not-allowed; 
+        }
+
+        .result {
+            margin-top: 30px;
+            text-align: center; 
+        }
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 2px solid #555; 
+        }
+        .status-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #3b3b54;
+            text-align: center;
+            font-weight: bold; 
+        }
+        .loader {
+            margin: 10px auto; 
+            border: 4px solid #f3f3f3; 
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite; 
+        }
+
+        @keyframes spin { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel" src="static/simulation.jsx"></script>
+</body>
+</html>
